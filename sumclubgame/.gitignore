@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
+article/
+articles/
+
+# Word and article sources
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
+article/
+articles/
