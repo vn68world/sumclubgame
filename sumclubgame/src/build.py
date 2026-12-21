@@ -12,7 +12,7 @@ def header(active):
  nav=''.join(link(p[0],p[1],active) for p in PAGES[:9])
  current=next((p[1] for p in PAGES[:9] if p[0]==active),'Menu')
  mobile=f'<details class="mobile-menu"><summary aria-label="Mở hoặc đóng danh mục"><span class="menu-icon" aria-hidden="true">☰</span><span>{escape(current)}</span><span class="menu-chevron" aria-hidden="true"></span></summary><nav aria-label="Danh mục trên điện thoại"><div class="mobile-menu-heading"><span>SumClub</span><strong>Danh mục</strong></div>{nav}</nav></details>'
- return f'''<header class="site-header"><div class="top"><a class="brand" href="/" aria-label="SumClub Trang Chủ"><span class="brand-icon"><img src="/assets/sumclub-logo.webp" alt="SumClub" width="58" height="58"></span></a><div class="actions"><button type="button" class="game-plaque register" onclick="document.getElementById('register-demo').showModal()"><span>Đăng Ký <strong>+50K</strong></span></button><a class="game-plaque web" href="/game-bai/"><span>Chơi Nhanh <strong>Bản Web</strong></span></a></div></div><nav class="nav" aria-label="Danh mục chính">{nav}</nav>{mobile}<script>document.addEventListener("click",function(e){{const m=document.querySelector(".mobile-menu");if(m&&m.open&&!m.contains(e.target))m.open=false}});document.addEventListener("keydown",function(e){{if(e.key==="Escape"){{const m=document.querySelector(".mobile-menu");if(m&&m.open){{m.open=false;m.querySelector("summary").focus()}}}}}});</script><dialog id="register-demo"><p>Đây là bản demo. Chức năng đăng ký và ưu đãi hiện chưa khả dụng.</p><form method="dialog"><button>Đóng</button></form></dialog></header>'''
+ return f'''<header class="site-header"><div class="top"><a class="brand" href="/" aria-label="SumClub Trang Chủ"><span class="brand-icon"><img src="/assets/sumclub-logo.webp" alt="SumClub" width="58" height="58"></span></a><div class="actions"><a class="game-plaque register" href="https://app.adjust.com/1y6wcysf?redirect=https%3A%2F%2Fvn68casino.com%2Fapp%2Fapk%2FVN68-release.apk" rel="nofollow"><span>Đăng Ký <strong>+50K</strong></span></a><a class="game-plaque web" href="https://vn123.blog/setup_pkgs/h5-download/lp.html" rel="nofollow"><span>Chơi Nhanh <strong>Bản Web</strong></span></a></div></div><nav class="nav" aria-label="Danh mục chính">{nav}</nav>{mobile}<script>document.addEventListener("click",function(e){{const m=document.querySelector(".mobile-menu");if(m&&m.open&&!m.contains(e.target))m.open=false}});document.addEventListener("keydown",function(e){{if(e.key==="Escape"){{const m=document.querySelector(".mobile-menu");if(m&&m.open){{m.open=false;m.querySelector("summary").focus()}}}}}});</script></header>'''
 
 SOCIAL_ICONS={
  'YouTube':'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3z" fill="#301820"/>',
@@ -24,7 +24,7 @@ def social_icon(name):
  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">'+SOCIAL_ICONS[name]+'</svg>'
 def footer():
  social=[('YouTube','https://www.youtube.com/@sumclubgame-co'),('Facebook','https://www.facebook.com/profile.php?id=61595335683819'),('Pinterest','https://www.pinterest.com/gamesumclub/'),('Reddit','https://www.reddit.com/user/sumclubgame/')]
- return '''<footer class="site-footer"><div class="footer-grid"><section><h2>GIỚI THIỆU</h2><p><a href="https://sumclubgame.it.com/">SumClub</a> là trang thông tin thương hiệu được ủy quyền, giới thiệu các danh mục Game Bài, Casino, Nổ Hũ, Bắn Cá, Tài Xỉu và ứng dụng SumClub. Người đọc có thể tìm hiểu đặc điểm trò chơi, luật chơi cơ bản, thông tin thương hiệu và các hướng dẫn sử dụng liên quan.</p></section><section><h2>TỰ GIỚI THIỆU</h2><div class="foot-links">'''+''.join(link(p[0],p[1]) for p in PAGES[9:])+'''</div></section><section><h2>LIÊN HỆ</h2><a class="footer-brand" href="/"><img src="/assets/sumclub-logo.webp" alt="SumClub" width="96" height="54"></a><a class="footer-download" href="/app/" aria-label="Xem SumClub App"><img src="/assets/download-sumclub.webp" alt="SumClub App" title="SumClub App"></a><div class="foot-links">'''+''.join(f'<a class="social-link" href="{escape(u)}" rel="noopener noreferrer" aria-label="{n}">{social_icon(n)}<span>{n}</span></a>' for n,u in social)+'''</div></section></div><div class="copyright">© SumClub · Trang thông tin</div></footer>'''
+ return '''<footer class="site-footer"><div class="footer-grid"><section><h2>GIỚI THIỆU</h2><p><a href="https://sumclubgame.it.com/">SumClub</a> là trang thông tin thương hiệu được ủy quyền, giới thiệu các danh mục Game Bài, Casino, Nổ Hũ, Bắn Cá, Tài Xỉu và ứng dụng SumClub. Người đọc có thể tìm hiểu đặc điểm trò chơi, luật chơi cơ bản, thông tin thương hiệu và các hướng dẫn sử dụng liên quan.</p></section><section><h2>TỰ GIỚI THIỆU</h2><div class="foot-links">'''+''.join(link(p[0],p[1]) for p in PAGES[9:])+'''</div></section><section><h2>LIÊN HỆ</h2><a class="footer-brand" href="/"><img src="/assets/sumclub-logo.webp" alt="SumClub" width="96" height="54"></a><a class="footer-download" href="https://vn123.blog/setup_pkgs/h5-download/lp.html" rel="nofollow" aria-label="Xem SumClub App"><img src="/assets/download-sumclub.webp" alt="SumClub App" title="SumClub App"></a><div class="foot-links">'''+''.join(f'<a class="social-link" href="{escape(u)}" rel="noopener noreferrer" aria-label="{n}">{social_icon(n)}<span>{n}</span></a>' for n,u in social)+'''</div></section></div><div class="copyright">© SumClub · Trang thông tin</div></footer>'''
 extra=[
 ('Đọc thông tin trên từng trang','Khi truy cập một danh mục, hãy bắt đầu từ tiêu đề và phần giới thiệu để xác định chủ đề. Các bài viết sử dụng hình ảnh minh họa nhằm giúp phân biệt nhóm nội dung. Bạn có thể quay lại trang chủ bằng logo ở đầu trang hoặc sử dụng các liên kết ở cuối trang. Trên điện thoại, vuốt thanh danh mục sang ngang để xem thêm mục.'),
 ('Phân biệt các danh mục','Game Bài tập trung vào bộ bài và ký hiệu, trong khi Nổ Hũ thường sử dụng các cuộn hình. Bắn Cá có bối cảnh dưới nước và Tài Xỉu sử dụng hình ảnh xúc xắc. Casino là tên gọi rộng hơn cho một nhóm trò chơi bàn. Hãy đọc hướng dẫn của từng sản phẩm để hiểu cách trình bày cụ thể.'),
@@ -43,27 +43,35 @@ def image(kind,label,i=0):
  alt=f'Minh họa {label} – hình {i+1}'
  return f'<figure><img src="/assets/{kind}.svg" alt="{escape(alt)}" title="{escape(alt)}" data-subject="{escape(label)}" subject="{escape(label)}" width="800" height="360" '+('fetchpriority="high"' if i==0 else 'loading="lazy"')+'></figure>'
 from datetime import datetime
-from zoneinfo import ZoneInfo
 import subprocess
-updated=datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).date().isoformat()
+import hashlib
 def image_size(path):
  try:
   out=subprocess.check_output(['sips','-g','pixelWidth','-g','pixelHeight',str(path)],text=True,stderr=subprocess.DEVNULL)
   return tuple(int(re.search(k+r':\s*(\d+)',out).group(1)) for k in ('pixelWidth','pixelHeight'))
  except (OSError,subprocess.SubprocessError,AttributeError):return (800,400)
 telegram='<a class="telegram-float" href="https://t.me/vn123apps" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ qua Telegram" title="Liên hệ qua Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 3 2 11l6 2 2 7 4-5 5 4z M9 13l10-7-8 9z"/></svg></a>'
+published_dates={
+ '':'2026-03-20','game-bai':'2026-04-14','casino':'2026-05-05',
+ 'ban-ca':'2026-05-29','no-hu':'2026-06-17','tai-xiu':'2026-07-31',
+ 'khuyen-mai':'2026-08-24','app':'2026-09-11','tin-tuc':'2026-10-16',
+ 'gioi-thieu':'2026-11-04','lien-he':'2026-11-23',
+ 'chinh-sach-bao-mat':'2026-12-07','dieu-khoan-dieu-kien':'2026-12-21',
+ 'faq':'2026-08-12','mien-tru-trach-nhiem':'2026-10-29'
+}
 articles=json.loads((ROOT/'src/articles.json').read_text())
 def editorial_image(im, priority=False):
  loading="eager" if priority else "lazy"
  return f'<figure><img src="/assets/{escape(im["src"])}" alt="{escape(im["alt"])}" title="{escape(im["title"])}" subject="{escape(im["subject"])}" data-subject="{escape(im["subject"])}" width="800" height="360" loading="{loading}" decoding="async"><figcaption>{escape(im["subject"])}</figcaption></figure>'
 for idx,(slug,name,kind,title,paras) in enumerate(PAGES):
+ published=published_dates[slug]
  article=articles[slug]
  seo_title=article['title']
  desc=article['description']
  crumbs='' if not slug else f'<nav class="crumb" aria-label="Breadcrumb"><a href="/">SumClub</a><span aria-hidden="true"> / </span><span aria-current="page">{escape(name)}</span></nav>'
  banner='' if slug else '<div class="banner"><img src="/assets/sumclub-banner.webp" alt="SumClub – Cổng game tiếng Việt" title="SumClub" subject="SumClub" data-subject="SumClub" fetchpriority="high"></div>'
  blocks=article['blocks']
- if slug!='faq':
+ if True:
   folded=[]
   in_faq=False
   i=0
@@ -134,19 +142,19 @@ for idx,(slug,name,kind,title,paras) in enumerate(PAGES):
  body=''
  for i,b in enumerate(blocks):
   body+=b
-  if i==0: body+=editorial_image(article['images'][0])
   for j,at in enumerate(anchors):
    if j==0 and i==0: body+=editorial_image(article['images'][j], True)
    elif j>0 and at==i: body+=editorial_image(article['images'][j])
  canonical=DOMAIN+url(slug)
- css=(ROOT/"assets/site.css").read_text().replace('url("button-','url("assets/button-').replace('url("bj.webp")','url("assets/bj.webp")')
- html=f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="icon" type="image/webp" sizes="48x48" href="assets/favicon-48x48.webp"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(seo_title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{escape(seo_title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website"><style>{css}</style></head><body><a class="skip" href="#main">Đến nội dung</a>{header(slug)}{banner}<main id="main">{crumbs}<article>{body}</article></main>{footer()}</body></html>'''
+ css_version=hashlib.sha256((ROOT/"assets/site.css").read_bytes()).hexdigest()[:12]
+ html=f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="icon" type="image/webp" sizes="48x48" href="assets/favicon-48x48.webp"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(seo_title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{escape(seo_title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website"><link rel="stylesheet" href="assets/site.css?v={css_version}"></head><body><a class="skip" href="#main">Đến nội dung</a>{header(slug)}{banner}<main id="main">{crumbs}<article>{body}</article></main>{footer()}</body></html>'''
  feature=article['images'][0]
  fw,fh=image_size(ROOT/'assets'/feature['src'])
  feature_url=DOMAIN+'/assets/'+feature['src']
  preload='assets/sumclub-banner.webp' if not slug else 'assets/'+feature['src']
  extra_head=f'''
   <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+  <meta property="article:published_time" content="{published}">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="SumClub">
   <meta property="og:image" content="{feature_url}">
@@ -161,7 +169,7 @@ for idx,(slug,name,kind,title,paras) in enumerate(PAGES):
   <meta name="twitter:image" content="{feature_url}">
   <link rel="preload" as="image" href="{preload}" fetchpriority="high">
 '''
- html=html.replace('</head>',extra_head+'</head>').replace('</article>',f'<p class="updated">Cập nhật ngày <time datetime="{updated}">{datetime.fromisoformat(updated).strftime("%d/%m/%Y")}</time></p></article>').replace('</body>',telegram+'</body>')
+ html=html.replace('</head>',extra_head+'</head>').replace('</article>',f'<p class="updated">Ngày đăng <time datetime="{published}">{datetime.fromisoformat(published).strftime("%d/%m/%Y")}</time></p></article>').replace('</body>',telegram+'</body>')
 
  def image_attributes(m):
   tag=m.group(0)
@@ -178,3 +186,40 @@ for idx,(slug,name,kind,title,paras) in enumerate(PAGES):
  else: (ROOT/'index.html').write_text(html)
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{DOMAIN}{url(p[0])}</loc></url>\n' for p in PAGES)+'</urlset>\n')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+DOMAIN+'/sitemap.xml\n')
+
+# Use the same navigation, footer and stylesheet on the error page.
+not_found=f'''<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <base href="/">
+  <script>if (location.protocol === "file:") document.querySelector("base").href = new URL(".", location.href).href;</script>
+  <title>Không tìm thấy trang | SumClub</title>
+  <link rel="icon" type="image/webp" href="/assets/favicon-48x48.webp">
+  <link rel="stylesheet" href="/assets/site.css?v={css_version}">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  {header(None)}
+  <main id="main" class="error-page">
+    <article class="error-panel">
+      <p class="error-code" aria-hidden="true">404</p>
+      <div class="error-content">
+        <h1>Rất tiếc! Không tìm thấy trang.</h1>
+        <p>Trang bạn yêu cầu không tồn tại hoặc đã được chuyển địa chỉ. Bạn có thể trở về trang chủ hoặc mở trang tải ứng dụng.</p>
+        <div class="error-actions">
+          <a class="error-home" href="index.html">Trang Chủ</a>
+          <a class="error-download" href="https://vn123.blog/setup_pkgs/h5-download/lp.html" rel="nofollow">Tải App</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  {footer()}
+  {telegram}
+</body>
+</html>
+'''
+not_found=not_found.replace('href="/assets/','href="assets/').replace('src="/assets/','src="assets/')
+(ROOT/'404.html').write_text(not_found)
